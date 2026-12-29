@@ -1,0 +1,29 @@
+:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+
+:root{--bg:#f0e9d2;--card:#fffaea;--ink:#173026;--gold:#e8ae24}
+@media(prefers-color-scheme:dark){:root{--bg:#0c2620;--card:#15382f;--ink:#f1ead4;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,sans-serif}*{box-sizing:border-box}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#12483b;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:8px}
+nav a{color:#fff;text-decoration:none;padding:6px 14px;border-radius:20px;transition:.3s}nav a:hover,nav a.on{background:var(--gold);color:#173026}
+main{max-width:1000px;margin:auto;padding:18px;animation:in .5s}
+.hero{position:relative;overflow:hidden;text-align:center;color:#fff;padding:48px 16px;border:5px double var(--gold);background:repeating-radial-gradient(circle at 15% 110%,#12483b 0 24px,#1b5a49 25px 26px)}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;line-height:1.2}.hero h1{font-size:clamp(2rem,8vw,4rem);margin:0;animation:in 1s}
+.leaf{position:absolute;top:-40px;animation:fall 9s linear infinite}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:14px}
+.card{background:var(--card);color:var(--ink);border:0;border-top:4px solid var(--gold);padding:14px;text-align:left;font:inherit;cursor:pointer;animation:in .5s both;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 10px 20px #0004}.card h3{margin:0 0 4px}
+input,select,.btn{font:inherit;padding:10px 16px;margin:4px;border:2px solid var(--gold);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;transition:transform .2s}.btn:hover{transform:scale(1.05)}
+dialog{width:min(560px,92vw);border:4px double var(--gold);background:var(--card);color:var(--ink);padding:22px}dialog[open]{animation:pop .35s}
+.flip{perspective:900px;max-width:420px;margin:auto}.in{display:grid;transition:transform .7s;transform-style:preserve-3d;cursor:pointer}.flip.f .in{transform:rotateY(180deg)}
+.in>div{grid-area:1/1;backface-visibility:hidden;background:var(--card);border:4px solid var(--gold);min-height:230px;padding:24px;text-align:center}.in>div+div{transform:rotateY(180deg)}
+progress{width:100%;height:18px;accent-color:var(--gold)}.ok{background:#2e7d4f!important;color:#fff;animation:pop .4s}.no{background:#a63d2a!important;color:#fff;animation:shake .4s}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}@keyframes pop{from{opacity:0;transform:scale(.8)}}@keyframes fall{to{transform:translate(90px,450px) rotate(360deg)}}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.buku{display:grid;grid-template-columns:1fr 1fr;box-shadow:0 18px 40px #0006;border-radius:6px;overflow:hidden}
+.buku section{padding:26px;min-height:520px}.kiri{background:#12483b;color:#fff;position:relative;border-right:6px solid var(--gold)}.kiri h2{font-size:2.2rem;color:var(--gold);margin:10px 0}
+.kanan{background:var(--card);display:flex;flex-direction:column}.kanan footer{margin-top:auto;padding-top:16px;font-size:13px;text-align:right}
+.no{display:inline-block;background:var(--gold);color:#173026;font-weight:700;padding:6px 16px;border-radius:4px 4px 18px 18px}
+.gambar{display:flex;align-items:flex-end;justify-content:center;height:220px;position:relative}.gambar span{position:absolute;top:0;font-size:96px}.gambar i{width:52px;background:var(--gold);border:2px solid #12483b;height:30px}.gambar i:nth-of-type(2){height:55px}.gambar i:nth-of-type(3){height:80px}.gambar i:nth-of-type(4){height:105px}
+.kotak{background:#e8ae2433;border-left:5px solid var(--gold);padding:10px 14px}
+.maju{animation:maju .5s}.mundur{animation:mundur .5s}@keyframes maju{from{opacity:0;transform:perspective(1200px) rotateY(-25deg)}}@keyframes mundur{from{opacity:0;transform:perspective(1200px) rotateY(25deg)}}
+@media(max-width:700px){.buku{grid-template-columns:1fr}.buku section{min-height:0}.kiri{border-right:0}}
